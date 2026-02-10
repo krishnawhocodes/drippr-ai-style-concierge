@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .theme-luxury {
+    --background: 0 0% 6%;
+    --foreground: 40 15% 88%;
+    --card: 0 0% 10%;
+    --card-foreground: 40 15% 88%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 40 15% 88%;
+    --primary: 43 74% 49%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 40 12% 78%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 52%;
+    --accent: 43 55% 42%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 14%;
+    --ring: 43 74% 49%;
+    --radius: 0.75rem;
+
+    --glass-bg: 0 0% 8% / 0.12;
+    --glass-border: 0 0% 100% / 0.1;
+    --glass-shadow: 0 0% 0% / 0.3;
+    --bubble-bg: 0 0% 100% / 0.06;
+    --bubble-bot: 0 0% 100% / 0.08;
+    --bubble-user: 43 74% 49% / 0.85;
+    --chip-bg: 0 0% 100% / 0.07;
+    --chip-hover: 0 0% 100% / 0.14;
+    --chip-active: 43 74% 49%;
+    --shimmer-from: 0 0% 14%;
+    --shimmer-to: 0 0% 20%;
+    --overlay-bg: 0 0% 0% / 0.1;
+    --toast-bg: 0 0% 12%;
+    --toast-fg: 40 15% 88%;
+  }
+
+  .theme-beige {
+    --background: 35 30% 93%;
+    --foreground: 30 18% 18%;
+    --card: 35 28% 96%;
+    --card-foreground: 30 18% 18%;
+    --popover: 35 25% 95%;
+    --popover-foreground: 30 18% 18%;
+    --primary: 30 38% 36%;
+    --primary-foreground: 35 30% 96%;
+    --secondary: 35 22% 87%;
+    --secondary-foreground: 30 15% 25%;
+    --muted: 35 18% 84%;
+    --muted-foreground: 30 10% 48%;
+    --accent: 30 42% 40%;
+    --accent-foreground: 35 30% 96%;
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 18% 80%;
+    --input: 35 22% 89%;
+    --ring: 30 38% 36%;
+    --radius: 0.75rem;
+
+    --glass-bg: 35 28% 96% / 0.14;
+    --glass-border: 30 15% 50% / 0.15;
+    --glass-shadow: 30 10% 50% / 0.08;
+    --bubble-bg: 30 15% 50% / 0.06;
+    --bubble-bot: 35 20% 85% / 0.35;
+    --bubble-user: 30 38% 36% / 0.85;
+    --chip-bg: 30 15% 50% / 0.08;
+    --chip-hover: 30 15% 50% / 0.16;
+    --chip-active: 30 38% 36%;
+    --shimmer-from: 35 22% 87%;
+    --shimmer-to: 35 25% 92%;
+    --overlay-bg: 35 20% 70% / 0.08;
+    --toast-bg: 35 28% 96%;
+    --toast-fg: 30 18% 18%;
+  }
+
+  .theme-neon {
+    --background: 245 22% 8%;
+    --foreground: 0 0% 94%;
+    --card: 245 20% 12%;
+    --card-foreground: 0 0% 94%;
+    --popover: 245 18% 14%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 245 22% 5%;
+    --secondary: 245 16% 18%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 245 14% 20%;
+    --muted-foreground: 245 8% 52%;
+    --accent: 320 100% 58%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 245 16% 22%;
+    --input: 245 18% 15%;
+    --ring: 180 100% 50%;
+    --radius: 0.75rem;
+
+    --glass-bg: 245 20% 12% / 0.14;
+    --glass-border: 180 60% 50% / 0.15;
+    --glass-shadow: 180 100% 50% / 0.08;
+    --bubble-bg: 180 60% 50% / 0.06;
+    --bubble-bot: 245 30% 20% / 0.4;
+    --bubble-user: 180 100% 50% / 0.85;
+    --chip-bg: 180 60% 50% / 0.1;
+    --chip-hover: 180 60% 50% / 0.2;
+    --chip-active: 180 100% 50%;
+    --shimmer-from: 245 16% 18%;
+    --shimmer-to: 245 14% 24%;
+    --overlay-bg: 245 30% 5% / 0.1;
+    --toast-bg: 245 20% 14%;
+    --toast-fg: 0 0% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body {
+    overflow-x: hidden;
+  }
+  body {
+    @apply text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: color 0.4s ease;
+    background: transparent;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 0 8px 32px hsl(var(--glass-shadow));
+  }
+
+  .glass-panel-solid {
+    background: hsl(var(--popover));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 8px 32px hsl(var(--glass-shadow));
+  }
+
+  .bubble-bot {
+    background: hsl(var(--bubble-bot));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .bubble-user {
+    background: hsl(var(--bubble-user));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .chip {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-medium cursor-pointer select-none transition-all duration-200;
+    background: hsl(var(--chip-bg));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--glass-border));
+  }
+  .chip:hover {
+    background: hsl(var(--chip-hover));
+    transform: scale(1.04);
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip-active {
+    background: hsl(var(--chip-active));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--chip-active));
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--shimmer-from)) 0%,
+      hsl(var(--shimmer-to)) 50%,
+      hsl(var(--shimmer-from)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  .product-thumb {
+    @apply rounded-lg overflow-hidden;
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--muted)));
+  }
+
+  .commerce-btn-enabled {
+    @apply px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .commerce-btn-enabled:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  .commerce-btn-disabled {
+    @apply px-4 py-2 rounded-lg text-sm font-semibold;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .footer-fixed {
+    @apply fixed bottom-0 left-0 right-0 text-xs text-center py-2 z-50 pointer-events-none;
+    color: hsl(var(--muted-foreground));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .footer-text {
+    @apply text-xs text-center py-2;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .bg-scene {
+    background: hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @keyframes float-drift {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(5deg); }
+    66% { transform: translateY(10px) rotate(-3deg); }
+  }
+
+  @keyframes float-drift-alt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(-8deg); }
+  }
+
+  @keyframes float-drift-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    25% { transform: translateY(-15px) rotate(3deg) scale(1.02); }
+    75% { transform: translateY(8px) rotate(-2deg) scale(0.98); }
+  }
+
+  @keyframes typing-dot {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  .typing-dot:nth-child(1) { animation: typing-dot 1.4s ease-in-out infinite 0s; }
+  .typing-dot:nth-child(2) { animation: typing-dot 1.4s ease-in-out infinite 0.2s; }
+  .typing-dot:nth-child(3) { animation: typing-dot 1.4s ease-in-out infinite 0.4s; }
+
+  @keyframes neon-glow {
+    0%, 100% { text-shadow: 0 0 8px hsl(180 100% 50% / 0.4); }
+    50% { text-shadow: 0 0 16px hsl(180 100% 50% / 0.7); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
